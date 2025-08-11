@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>今天的你｜運勢分析</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div class="container">
+
+  <!-- 起始畫面 -->
+  <div class="card" id="screen-start">
+    <div class="hero">
+      <div>
+        <h1>今天的你｜運勢分析</h1>
+        <p>10 題小測驗，生成你的今日輪廓：優勢、提醒與行動建議。</p>
+        <input id="userName" class="name" placeholder="可輸入你的名字（選填）" aria-label="名字（選填）">
+      </div>
+    </div>
+    <div style="margin-top:14px">
+      <button class="btn" id="btn-start">開始</button>
+    </div>
+  </div>
+
+  <!-- 題目 -->
+  <div class="card" id="screen-quiz" style="display:none">
+    <div class="progress-wrap">
+      <div class="progress"><div class="bar" id="bar"></div></div>
+    </div>
+    <div class="q-card">
+      <div class="q-title" id="q-title">題目文字</div>
+      <div class="options" id="options"></div>
+    </div>
+  </div>
+
+  <!-- 結果（翻轉卡片） -->
+  <div class="card" id="screen-result" style="display:none">
+    <div class="flip-wrap">
+      <div class="flip-inner" id="flip">
+        <!-- 正面 -->
+        <section class="face front" id="front">
+          <div class="headline">
+            <div class="badge" id="badge">你的今日輪廓</div>
+            <div class="title" id="headline"></div>
+            <div class="hook" id="subline"></div>
+            <button class="btn" id="btn-flip1">翻面看詳細</button>
+          </div>
+        </section>
+        <!-- 背面 -->
+        <section class="face back" id="back">
+          <div class="grid">
+            <div class="kv">
+              <strong class="good">優勢能量</strong>
+              <div id="pros"></div>
+            </div>
+            <div class="kv">
+              <strong class="warn">提醒留意</strong>
+              <div id="cons"></div>
+            </div>
+            <div class="kv">
+              <strong>行動建議</strong>
+              <div id="advs"></div>
+            </div>
+            <div class="kv">
+              <strong>幸運資訊</strong>
+              <div id="luck"></div>
+            </div>
+          </div>
+          <div class="footer">
+            <button class="btn" id="btn-retry">再玩一次</button>
+            <button class="btn ghost" id="btn-copy">複製結果</button>
+            <button class="btn" id="btn-flip2">翻回摘要</button>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+</div>
+<script src="./script.js"></script>
+</body>
+</html>

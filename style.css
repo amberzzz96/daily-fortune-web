@@ -1,0 +1,80 @@
+:root {
+  --bg:#ffffff;
+  --ink:#333333;
+  --muted:#777777;
+  --accent:#4a4a4a;
+  --good:#2d8659;
+  --warn:#b36b00;
+  --radius:12px;
+  --shadow:0 4px 12px rgba(0,0,0,.08);
+}
+*{box-sizing:border-box}
+body{
+  margin:0; min-height:100vh; color:var(--ink);
+  font-family:"Noto Sans TC","Segoe UI",system-ui,Arial,sans-serif;
+  background:var(--bg); padding:24px;
+}
+.container{ max-width:800px; margin:0 auto }
+.card{
+  background:var(--bg);
+  border:1px solid #ddd;
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  padding:24px; margin-bottom:20px;
+}
+.hero{ display:flex; gap:20px; flex-wrap:wrap }
+h1{ margin:0 0 6px; font-size:28px }
+p{ margin:0; color:var(--muted) }
+
+.progress-wrap{ margin:18px 0 10px }
+.progress{ height:8px; background:#eee; border-radius:999px; overflow:hidden }
+.bar{ height:100%; width:0%; background:var(--accent); transition:width .3s ease }
+
+.q-title{ font-size:20px; margin:10px 0 14px }
+.options{ display:grid; gap:12px }
+.opt{
+  border:1px solid #ccc; border-radius:var(--radius);
+  padding:14px 16px; background:#f9f9f9; cursor:pointer;
+  transition:all .2s ease;
+}
+.opt:hover{ border-color:var(--accent); background:#f0f0f0 }
+
+.btn{
+  border:none; border-radius:999px; padding:10px 18px;
+  background:var(--accent); color:#fff; font-weight:700; cursor:pointer;
+}
+.btn.ghost{ background:transparent; color:var(--ink); border:1px solid #ccc }
+
+.badge{
+  display:inline-block; padding:8px 14px; border-radius:999px;
+  background:#f0f0f0; color:var(--ink); font-weight:700;
+}
+
+/* 翻轉卡片 */
+.flip-wrap{ perspective:1000px; margin-top:12px }
+.flip-inner{
+  position:relative; width:100%; min-height:260px;
+  transform-style:preserve-3d; transition:transform .6s ease;
+}
+.flip-inner.flipped{ transform:rotateY(180deg) }
+.face{
+  position:absolute; inset:0; border:1px solid #ddd;
+  border-radius:var(--radius); padding:18px;
+  background:var(--bg); backface-visibility:hidden;
+}
+.front .headline{ text-align:center; display:grid; gap:8px }
+.front .title{ font-size:20px; font-weight:800 }
+.front .hook{ color:var(--muted) }
+.back{ transform:rotateY(180deg) }
+
+/* 結果網格 */
+.grid{ display:grid; gap:16px; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)) }
+.kv{ border:1px solid #ddd; border-radius:var(--radius); padding:14px; background:#f9f9f9 }
+.good{ color:var(--good) }
+.warn{ color:var(--warn) }
+
+.footer{ margin-top:16px; display:flex; gap:10px; flex-wrap:wrap; justify-content:center }
+.name{
+  width:min(360px,100%); margin-top:10px; padding:10px 12px;
+  border-radius:var(--radius); border:1px solid #ccc;
+}
